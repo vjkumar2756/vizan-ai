@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIZAN AI — Autonomous Multi-Agent Deep Research System</title>
+  <meta name="description" content="Autonomous Intelligence • Deep Research • Multi-Agent Collaboration Operating System">
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome & Lucide Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Marked.js for rendering Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-obsidian text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Background Orbs & Glowing Effects -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="app-layout">
+
+    <!-- ========================================== -->
+    <!-- 1. LEFT SIDEBAR                            -->
+    <!-- ========================================== -->
+    <aside class="sidebar glass-panel" id="mainSidebar">
+      <!-- Logo Header -->
+      <div class="sidebar-logo">
+        <div class="logo-icon-wrapper">
+          <i class="fa-solid fa-atom logo-icon"></i>
+        </div>
+        <div class="logo-text">
+          <h1 class="logo-title">VIZAN <span class="text-gradient">AI</span></h1>
+          <p class="logo-subtitle">AUTONOMOUS INTELLIGENCE</p>
+        </div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="sidebar-nav">
+        <button class="nav-tab active" data-tab="workspace" id="tab-workspace">
+          <i class="fa-solid fa-robot nav-icon"></i>
+          <span>Agent Workspace</span>
+        </button>
+        <button class="nav-tab" data-tab="agents" id="tab-agents">
+          <i class="fa-solid fa-cubes nav-icon"></i>
+          <span>Agents Grid</span>
+        </button>
+        <button class="nav-tab" data-tab="models" id="tab-models">
+          <i class="fa-solid fa-microchip nav-icon"></i>
+          <span>AI Models</span>
+        </button>
+        <button class="nav-tab" data-tab="tools" id="tab-tools">
+          <i class="fa-solid fa-wrench nav-icon"></i>
+          <span>Tools & APIs</span>
+        </button>
+        <button class="nav-tab" data-tab="history" id="tab-history">
+          <i class="fa-solid fa-clock-rotate-left nav-icon"></i>
+          <span>Research History</span>
+        </button>
+      </nav>
+
+      <!-- System Status Footer Widget -->
+      <div class="sidebar-footer">
+        <div class="system-status-indicator">
+          <span class="status-pulse-dot green" id="globalStatusDot"></span>
+          <span class="status-label" id="globalStatusText">SYSTEM ONLINE</span>
+        </div>
+        <p class="version-tag">VIZAN OS v2.5</p>
+      </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- MAIN CONTENT AREA                          -->
+    <!-- ========================================== -->
+    <main class="main-wrapper">
+
+      <!-- ========================================== -->
+      <!-- 2. TOP SYSTEM STATUS HEADER                -->
+      <!-- ========================================== -->
+      <header class="top-header glass-panel">
+        <div class="header-left">
+          <button class="btn-sidebar-toggle" id="btnToggleSidebar" title="Toggle Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="page-title">
+            <h2 id="headerPageTitle">Research Workspace</h2>
+            <span class="badge-tag">Multi-Agent Mode</span>
+          </div>
+        </div>
+
+        <!-- Metrics Header Widget -->
+        <div class="header-metrics">
+          <div class="metric-card">
+            <span class="metric-value text-cyan" id="metricActiveAgents">05</span>
+            <span class="metric-label">ACTIVE AGENTS</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-card">
+            <span class="metric-value text-purple" id="metricAvailableModels">12</span>
+            <span class="metric-label">AVAILABLE MODELS</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-card">
+            <span class="metric-value text-green" id="metricTasksCompleted">128</span>
+            <span class="metric-label">TASKS COMPLETED</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ========================================== -->
+      <!-- 3. VIEWS CONTAINER                         -->
+      <!-- ========================================== -->
+      <div class="views-container">
+
+        <!-- VIEW A: AGENT WORKSPACE (DEFAULT) -->
+        <div class="tab-view active" id="view-workspace">
+
+          <!-- WORKSPACE FULL WIDTH LAYOUT -->
+          <div class="workspace-grid full-width">
+
+            <!-- MAIN RESEARCH & CHAT DISPLAY -->
+            <div class="chat-workspace-panel glass-panel">
+
+              <!-- CHAT MESSAGES STREAM -->
+              <div class="chat-messages-container" id="chatMessagesStream">
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                  <div class="banner-badge"><i class="fa-solid fa-sparkles"></i> Autonomous Research Ready</div>
+                  <h2>What would you like VIZAN AI to research today?</h2>
+                  <p>Enter any query below. 5 autonomous AI agents will search the web, scrape sources, compile an executive report, and audit for hallucinations.</p>
+                </div>
+              </div>
+
+              <!-- QUICK RESEARCH PROMPTS -->
+              <div class="quick-prompts-bar">
+                <span class="quick-prompts-label"><i class="fa-solid fa-lightbulb text-amber"></i> Quick Topics:</span>
+                <div class="prompts-scroll-container">
+                  <button class="prompt-chip" data-query="Research the key principles of autonomous multi-agent AI systems">
+                    Autonomous Multi-Agent Systems
+                  </button>
+                  <button class="prompt-chip" data-query="Explain quantum computing breakthroughs and 2026 milestones">
+                    Quantum Computing 2026
+                  </button>
+                  <button class="prompt-chip" data-query="Summarize commercial nuclear fusion energy progress">
+                    Fusion Energy Progress
+                  </button>
+                  <button class="prompt-chip" data-query="Latest security trends in prompt injection defense">
+                    AI Security & Prompt Guard
+                  </button>
+                </div>
+              </div>
+
+              <!-- FLOATING AI QUERY INPUT PANEL -->
+              <div class="query-input-panel">
+                <div class="input-glass-box">
+                  <textarea id="promptInput" placeholder="Ask VIZAN AI to research anything... (Press Enter to start, Shift+Enter for new line)" rows="2"></textarea>
+                  
+                  <div class="input-actions-row">
+                    <div class="input-tools">
+                      <button class="btn-input-tool" title="Attach Document"><i class="fa-solid fa-paperclip"></i></button>
+                      <button class="btn-input-tool" title="Voice Input"><i class="fa-solid fa-microphone"></i></button>
+                      <span class="input-hint font-mono">Powered by VJ VIZAN AI Engine</span>
+                    </div>
+
+                    <button class="btn-primary btn-submit-query" id="btnStartResearch">
+                      <i class="fa-solid fa-bolt"></i>
+                      <span>START RESEARCH</span>
+                      <i class="fa-solid fa-paper-plane icon-send"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- VIEW B: AGENTS GRID VIEW -->
+        <div class="tab-view hidden" id="view-agents">
+          <div class="view-header">
+            <h2>Specialized Agent MxD Network</h2>
+            <p>Overview of all specialized autonomous intelligence minds configured in VIZAN AI.</p>
+          </div>
+          <div class="agents-grid-container" id="agentsGridContainer">
+            <!-- Dynamic Agents Cards -->
+          </div>
+        </div>
+
+        <!-- VIEW C: AI MODELS VIEW -->
+        <div class="tab-view hidden" id="view-models">
+          <div class="view-header">
+            <h2>Autonomous Models Hub</h2>
+            <p>VIZAN Neural engine and safety guard models powering multi-agent research.</p>
+          </div>
+          <div class="models-grid-container" id="modelsGrid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- VIEW D: TOOLS & APIS VIEW -->
+        <div class="tab-view" id="view-tools">
+          <div class="view-header">
+            <h2>Connected Agent Tools</h2>
+            <p>Web search APIs, scrapers, and prompt verification tooling.</p>
+          </div>
+          <div class="tools-grid-container" id="toolsGrid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- VIEW E: RESEARCH HISTORY VIEW -->
+        <div class="tab-view" id="view-history">
+          <div class="view-header">
+            <h2>Research Session History</h2>
+            <p>Past multi-agent deep research queries and compiled reports.</p>
+          </div>
+          <div class="history-list-container" id="historyList">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Custom JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
