@@ -4,6 +4,7 @@ import os
 # Auto-activate local venv if dependencies are missing in current environment
 try:
     import fastapi
+    # pyrefly: ignore [missing-import]
     import dotenv
 except ImportError:
     venv_python = os.path.join(os.path.dirname(os.path.abspath(__file__)), "venv", "bin", "python")
@@ -17,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from typing import List, Optional
+# pyrefly: ignore [missing-import]
 from dotenv import load_dotenv
 
 load_dotenv(override=True)
